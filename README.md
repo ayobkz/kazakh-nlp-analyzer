@@ -1,16 +1,12 @@
 # Kazakh NLP Analyzer
 
-[Открыть в Streamlit](https://kazakh-nlp-analyzer-c4yl77bh8qp9msb8gx3xyx.streamlit.app/)
-
 Учебное приложение для анализа отзывов на казахском языке. Оно оценивает тональность и шесть эмоций по фрагментам, чтобы за общей оценкой не потерялись отдельные жалобы или похвала.
 
 [Анализ отзывов](app.py) · [Расширенный режим](gemini_analysis.py) · [Лицензия шрифтов](assets/font-license.txt)
 
-## Как повторить
+## Примеры анализа
 
-Выберите **Пікірді талдау** («Анализ отзыва»), введите отзыв длиной до 3 000 символов и нажмите **Талдау** («Анализировать»). Первые два примера можно скопировать целиком.
-
-## Примеры
+Приложение обрабатывает отзывы длиной до 3 000 символов. В примерах ниже видны оценки отдельных фрагментов и всего текста.
 
 ### Тихий читальный зал
 
@@ -59,18 +55,3 @@
 | PyTorch · Transformers · дообученная E5-small | Оценки радости, гнева, грусти, страха, удивления и нейтрального тона. |
 | Hugging Face Hub · joblib | Получение файлов моделей и загрузка классификатора тональности. |
 | Google Gemini API · опционально | Определение темы и краткий пересказ длинных текстов на казахском или русском в расширенном режиме. |
-
-## Запуск и развёртывание
-
-Используйте Python 3.12 в Linux или WSL. Приложение импортирует модуль Unix `resource`. В виртуальном окружении из корня репозитория установите [зависимости](requirements.txt) командой `python -m pip install -r requirements.txt`.
-
-В [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) выберите `ayobkz/kazakh-nlp-analyzer`, ветку `main` и файл `app.py`. В **Advanced settings → Secrets** добавьте строки TOML верхнего уровня. Для локального запуска сохраните их в `.streamlit/secrets.toml` и выполните `python -m streamlit run app.py`.
-
-```toml
-SENTIMENT_REPO_ID = "radiuuum/kazakh_nlp_sentiment_v2"
-SENTIMENT_REVISION = "269b31c602b5a53923db140788a92ba36eb6f2bf"
-```
-
-Для анализа отзывов нужен `SENTIMENT_REPO_ID`. Параметр `SENTIMENT_REVISION` необязателен, по умолчанию используется `main`. Пример фиксирует [публичную версию модели](https://huggingface.co/radiuuum/kazakh_nlp_sentiment_v2/tree/269b31c602b5a53923db140788a92ba36eb6f2bf). Загружайте файлы joblib только из доверенного источника. [app.py](app.py) сверяет версию scikit-learn и SHA-256 с метаданными модели. Версия модели эмоций закреплена отдельно в коде.
-
-Только для расширенного режима нужен `GEMINI_API_KEY`. Храните ключ в [Streamlit Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). Необязательный `GEMINI_MODEL` меняет основную модель из [gemini_analysis.py](gemini_analysis.py). Не добавляйте ключи в Git.
