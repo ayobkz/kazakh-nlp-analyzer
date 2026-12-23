@@ -1,0 +1,28 @@
+# Local credentials
+.env
+.env.*
+.streamlit/secrets.toml
+secrets.toml
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local editor and system files
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~
+
+# Local model artifacts
+*.joblib
+*.safetensors
+*.pt
+*.pkl
+.cache/huggingface/
