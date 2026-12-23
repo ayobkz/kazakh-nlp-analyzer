@@ -1,76 +1,76 @@
 # Kazakh NLP Analyzer
 
-**English** · [Русский](README.ru.md) · [Open in Streamlit](https://kazakh-nlp-analyzer-c4yl77bh8qp9msb8gx3xyx.streamlit.app/)
+[Открыть в Streamlit](https://kazakh-nlp-analyzer-c4yl77bh8qp9msb8gx3xyx.streamlit.app/)
 
-Explore sentiment and six emotion categories in Kazakh reviews. This educational app compares individual passages with the overall result, so a complaint inside an otherwise positive review stays visible.
+Учебное приложение для анализа отзывов на казахском языке. Оно оценивает тональность и шесть эмоций по фрагментам, чтобы за общей оценкой не потерялись отдельные жалобы или похвала.
 
-[Review analysis](app.py) · [Extended mode](gemini_analysis.py) · [Font license](assets/font-license.txt)
+[Анализ отзывов](app.py) · [Расширенный режим](gemini_analysis.py) · [Лицензия шрифтов](assets/font-license.txt)
 
-## Try it
+## Как повторить
 
-Choose **Пікірді талдау** (review analysis), paste a review of up to 3,000 characters and select **Талдау** (analyze). The first two examples are ready to copy.
+Выберите **Пікірді талдау** («Анализ отзыва»), введите отзыв длиной до 3 000 символов и нажмите **Талдау** («Анализировать»). Первые два примера можно скопировать целиком.
 
-## Examples
+## Примеры
 
-### A quiet reading room
+### Тихий читальный зал
 
 > Бүгін кітапханаға бардым. Жаңа оқу залы өте жайлы, жарық әрі тыныш. Маған қатты ұнады, қуаныштымын!
 
-The review praises a bright, quiet room. The app returned **Оң** (positive) and **Қуаныш** (joy).
+Читателю понравился новый светлый зал. Результат — **Оң** (положительная тональность) и **Қуаныш** (радость).
 
-![Kazakh library review with positive sentiment and joy](assets/screenshots/reading-room.jpg)
+![Положительный отзыв о библиотеке с преобладающей эмоцией радости](assets/screenshots/reading-room.jpg)
 
-### A damaged delivery
+### Разбитая лампа
 
 > Тапсырысым кешікті. Қорабы жыртылған, ішіндегі шам да сынған. Қызмет көрсету өте нашар, ашулымын!
 
-A late order arrives with a broken lamp. The result was **Теріс** (negative) and **Ашу** (anger). The 30% value is the positive sentiment score.
+Заказ опоздал, лампа разбита. Результат — **Теріс** (отрицательная тональность) и **Ашу** (гнев). Число 30% показывает оценку положительной тональности.
 
-![A complaint classified as negative with anger as the leading emotion](assets/screenshots/broken-lamp.jpg)
+![Жалоба на доставку с отрицательной тональностью и гневом](assets/screenshots/broken-lamp.jpg)
 
-### Two views of one service
+### Два впечатления об одной услуге
 
-A longer review praises the reading room and criticizes online reservations. The app returned **Аралас** (mixed) because two passages crossed opposite sentiment thresholds, even with an overall positive score of 76%.
+В длинном отзыве читатель хвалит зал и жалуется на онлайн-заказ книг. Два фрагмента пересекли противоположные пороги тональности. Поэтому приложение показало **Аралас** (смешанный отзыв) даже при общей оценке позитива 76%.
 
-![Long Kazakh review with joy in the first passage and anger in the second](assets/screenshots/mixed-review.jpg)
+![Длинный отзыв на казахском с радостью в первом фрагменте и гневом во втором](assets/screenshots/mixed-review.jpg)
 
-### Reading the scores
+### Как читать диаграмму
 
-Joy leads at 72% across the long review. The second passage still shows anger. A short review can also return **Анықталмады** (undetermined) when the score falls between the thresholds.
+По всему длинному отзыву лидирует радость с оценкой 72%. Во втором фрагменте преобладает гнев. Для короткого текста возможна и метка **Анықталмады** («Не определено»), если оценка попала между порогами.
 
-![Six emotion scores for the mixed review](assets/screenshots/six-emotions.jpg)
+![Распределение оценок шести эмоций в смешанном отзыве](assets/screenshots/six-emotions.jpg)
 
-### When the models disagree
+### Когда модели расходятся
 
-The narrator hears a door slam and feels frightened. The emotion model picked **Қорқыныш** (fear), while the sentiment model returned **Оң** (positive). Read both outputs alongside the text.
+Рассказчик испугался хлопнувшей двери. Модель эмоций выбрала **Қорқыныш** (страх), а классификатор тональности — **Оң** (положительная). Обе оценки стоит сверять с исходным текстом.
 
-![A fear example with a surprising positive sentiment label](assets/screenshots/fear.jpg)
+![Фраза об испуге с неожиданной положительной тональностью](assets/screenshots/fear.jpg)
 
-## Limitations
+## Ограничения
 
-These original synthetic examples illustrate behavior. Their scores do not measure accuracy. Review mode runs the classifiers on the app server. Extended mode sends text to an external Google Gemini service and requires server-side configuration. All examples here use review mode. Avoid sensitive input.
+Все примеры придуманы для демонстрации. По этим оценкам нельзя судить о точности моделей. В примерах использован обычный режим с вычислениями на сервере приложения. Расширенный режим требует настройки на сервере и отправляет текст во внешний сервис Google Gemini. Не вводите конфиденциальные данные.
 
-## Technology
+## Технологии
 
-| Technology | Role |
+| Технологии | Назначение |
 | --- | --- |
-| Python · Streamlit · Altair | Collect input and display scores for six emotion categories. |
-| scikit-learn · TF-IDF · logistic regression | Estimate positive sentiment for each passage. Thresholds determine the label. |
-| PyTorch · Transformers · fine-tuned E5-small | Score joy, anger, sadness, fear, surprise and neutral tone. |
-| Hugging Face Hub · joblib | Retrieve model artifacts and load the sentiment pipeline. |
-| Google Gemini API · optional | Provide topic extraction and summaries for longer Kazakh or Russian texts in extended mode. |
+| Python · Streamlit · Altair | Ввод текста и диаграмма оценок по шести категориям эмоций. |
+| scikit-learn · TF-IDF · логистическая регрессия | Оценка положительной тональности каждого фрагмента. Метка зависит от порогов. |
+| PyTorch · Transformers · дообученная E5-small | Оценки радости, гнева, грусти, страха, удивления и нейтрального тона. |
+| Hugging Face Hub · joblib | Получение файлов моделей и загрузка классификатора тональности. |
+| Google Gemini API · опционально | Определение темы и краткий пересказ длинных текстов на казахском или русском в расширенном режиме. |
 
-## Run and deploy
+## Запуск и развёртывание
 
-Use Python 3.12 on Linux or WSL. The app imports the Unix `resource` module. In a virtual environment at the repository root, install [requirements.txt](requirements.txt) with `python -m pip install -r requirements.txt`.
+Используйте Python 3.12 в Linux или WSL. Приложение импортирует модуль Unix `resource`. В виртуальном окружении из корня репозитория установите [зависимости](requirements.txt) командой `python -m pip install -r requirements.txt`.
 
-For [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), choose `ayobkz/kazakh-nlp-analyzer`, branch `main`, main file `app.py`. Enter the following top-level TOML settings in **Advanced settings → Secrets**. For local use, put them in `.streamlit/secrets.toml` and run `python -m streamlit run app.py`.
+В [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) выберите `ayobkz/kazakh-nlp-analyzer`, ветку `main` и файл `app.py`. В **Advanced settings → Secrets** добавьте строки TOML верхнего уровня. Для локального запуска сохраните их в `.streamlit/secrets.toml` и выполните `python -m streamlit run app.py`.
 
 ```toml
 SENTIMENT_REPO_ID = "radiuuum/kazakh_nlp_sentiment_v2"
 SENTIMENT_REVISION = "269b31c602b5a53923db140788a92ba36eb6f2bf"
 ```
 
-Review mode requires `SENTIMENT_REPO_ID`. The optional `SENTIMENT_REVISION` defaults to `main`. The example pins a [public model revision](https://huggingface.co/radiuuum/kazakh_nlp_sentiment_v2/tree/269b31c602b5a53923db140788a92ba36eb6f2bf). Use only trusted joblib artifacts. [app.py](app.py) checks the scikit-learn version and SHA-256 against the model metadata, and pins the emotion model separately.
+Для анализа отзывов нужен `SENTIMENT_REPO_ID`. Параметр `SENTIMENT_REVISION` необязателен, по умолчанию используется `main`. Пример фиксирует [публичную версию модели](https://huggingface.co/radiuuum/kazakh_nlp_sentiment_v2/tree/269b31c602b5a53923db140788a92ba36eb6f2bf). Загружайте файлы joblib только из доверенного источника. [app.py](app.py) сверяет версию scikit-learn и SHA-256 с метаданными модели. Версия модели эмоций закреплена отдельно в коде.
 
-Only extended mode requires `GEMINI_API_KEY`. Set it privately in [Streamlit Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). The optional `GEMINI_MODEL` overrides the primary model defined in [gemini_analysis.py](gemini_analysis.py). Never commit credentials.
+Только для расширенного режима нужен `GEMINI_API_KEY`. Храните ключ в [Streamlit Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). Необязательный `GEMINI_MODEL` меняет основную модель из [gemini_analysis.py](gemini_analysis.py). Не добавляйте ключи в Git.
